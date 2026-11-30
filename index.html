@@ -13,6 +13,7 @@
         }
 
         :root {
+            /* ========== 다크모드 색상 팔레트 ========== */
             --primary: #FF6B6B;
             --primary-dark: #E63946;
             --secondary: #4A90E2;
@@ -21,24 +22,37 @@
             --success: #2ECC71;
             --warning: #F39C12;
             --danger: #E74C3C;
-            --dark: #1A1A2E;
-            --light: #F5F7FA;
-            --light-gray: #E9ECEF;
-            --medium-gray: #6C757D;
+            
+            /* 다크모드 배경색 */
+            --bg-primary: #0F1419;
+            --bg-secondary: #1A1F2E;
+            --bg-tertiary: #252B3A;
+            
+            /* 다크모드 텍스트색 */
+            --text-primary: #E8EAED;
+            --text-secondary: #B8BCC8;
+            --text-muted: #8A8F99;
+            
+            /* 다크모드 테두리색 */
+            --border-light: #2D3139;
+            --border-dark: #1F2329;
+            
+            /* 그림자 */
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+            --shadow-lg: 0 20px 48px rgba(0,0,0,0.5);
             --white: #FFFFFF;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
-            --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
-            --shadow-lg: 0 20px 48px rgba(0,0,0,0.16);
         }
 
         html {
             scroll-behavior: smooth;
+            color-scheme: dark;
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--light);
-            color: var(--dark);
+            background: var(--bg-primary);
+            color: var(--text-primary);
             line-height: 1.6;
             overflow-x: hidden;
         }
@@ -60,7 +74,7 @@
             right: -10%;
             width: 400px;
             height: 400px;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.08);
             border-radius: 50%;
             filter: blur(50px);
         }
@@ -72,7 +86,7 @@
             left: -5%;
             width: 300px;
             height: 300px;
-            background: rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.05);
             border-radius: 50%;
             filter: blur(40px);
         }
@@ -89,6 +103,7 @@
             margin-bottom: 15px;
             letter-spacing: -1px;
             line-height: 1.1;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
 
         .header-subtitle {
@@ -96,6 +111,7 @@
             opacity: 0.95;
             font-weight: 300;
             margin-bottom: 25px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
 
         .header-stats {
@@ -109,11 +125,17 @@
         }
 
         .stat-box {
-            background: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.12);
             backdrop-filter: blur(10px);
             padding: 20px;
             border-radius: 12px;
             border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .stat-box:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
         }
 
         .stat-number {
@@ -137,12 +159,13 @@
 
         /* ========== NAVIGATION ========== */
         .nav-wrapper {
-            background: var(--white);
-            border-bottom: 1px solid var(--light-gray);
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-light);
             position: sticky;
             top: 0;
             z-index: 100;
             box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(10px);
         }
 
         .nav-tabs {
@@ -157,7 +180,7 @@
         }
 
         .nav-tabs::-webkit-scrollbar-track {
-            background: var(--light-gray);
+            background: var(--bg-tertiary);
         }
 
         .nav-tabs::-webkit-scrollbar-thumb {
@@ -172,7 +195,7 @@
             background: none;
             font-size: 0.95em;
             font-weight: 600;
-            color: var(--medium-gray);
+            color: var(--text-secondary);
             transition: all 0.3s ease;
             white-space: nowrap;
             position: relative;
@@ -200,7 +223,7 @@
 
         /* ========== CONTENT ========== */
         .main-content {
-            background: var(--white);
+            background: var(--bg-primary);
             min-height: 100vh;
             padding: 60px 20px;
         }
@@ -230,7 +253,7 @@
             font-size: 2.5em;
             font-weight: 700;
             margin-bottom: 40px;
-            color: var(--dark);
+            color: var(--text-primary);
             position: relative;
             padding-bottom: 20px;
         }
@@ -259,7 +282,7 @@
             top: 0;
             bottom: 0;
             width: 2px;
-            background: var(--light-gray);
+            background: var(--border-light);
         }
 
         .timeline-item {
@@ -275,9 +298,9 @@
             width: 30px;
             height: 30px;
             background: var(--primary);
-            border: 3px solid var(--white);
+            border: 3px solid var(--bg-secondary);
             border-radius: 50%;
-            box-shadow: 0 0 0 3px var(--light-gray);
+            box-shadow: 0 0 0 3px var(--border-light);
             transition: all 0.3s;
         }
 
@@ -295,9 +318,11 @@
         }
 
         .timeline-content {
-            background: linear-gradient(135deg, var(--light) 0%, #FAFBFC 100%);
+            background: var(--bg-secondary);
             padding: 24px;
             border-radius: 12px;
+            border-left: 3px solid var(--primary);
+            border: 1px solid var(--border-light);
             border-left: 3px solid var(--primary);
             transition: all 0.3s;
             cursor: pointer;
@@ -306,25 +331,27 @@
         .timeline-content:hover {
             box-shadow: var(--shadow-md);
             transform: translateX(8px);
+            background: var(--bg-tertiary);
+            border-color: var(--primary);
         }
 
         .timeline-content h3 {
             font-family: 'Poppins', sans-serif;
             margin-bottom: 12px;
-            color: var(--dark);
+            color: var(--text-primary);
             font-size: 1.1em;
         }
 
         .timeline-content p {
-            color: var(--medium-gray);
+            color: var(--text-secondary);
             font-size: 0.95em;
             line-height: 1.8;
         }
 
         /* ========== CARDS ========== */
         .card {
-            background: var(--white);
-            border: 1.5px solid var(--light-gray);
+            background: var(--bg-secondary);
+            border: 1.5px solid var(--border-light);
             border-radius: 16px;
             padding: 32px;
             margin-bottom: 28px;
@@ -340,7 +367,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
             transition: left 0.6s;
         }
 
@@ -348,6 +375,7 @@
             border-color: var(--primary);
             box-shadow: var(--shadow-lg);
             transform: translateY(-8px);
+            background: var(--bg-tertiary);
         }
 
         .card:hover::before {
@@ -366,10 +394,14 @@
 
         .card h3 {
             font-family: 'Poppins', sans-serif;
-            color: var(--dark);
+            color: var(--text-primary);
             margin-top: 25px;
             margin-bottom: 15px;
             font-size: 1.15em;
+        }
+
+        .card p {
+            color: var(--text-secondary);
         }
 
         /* ========== TABLE ========== */
@@ -377,7 +409,7 @@
             overflow-x: auto;
             margin: 25px 0;
             border-radius: 12px;
-            border: 1px solid var(--light-gray);
+            border: 1px solid var(--border-light);
         }
 
         table {
@@ -400,16 +432,19 @@
 
         td {
             padding: 16px 20px;
-            border-bottom: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--border-light);
             font-size: 0.95em;
+            color: var(--text-secondary);
         }
 
         tbody tr {
             transition: all 0.2s;
+            background: var(--bg-secondary);
         }
 
         tbody tr:hover {
-            background: rgba(255, 107, 107, 0.05);
+            background: var(--bg-tertiary);
+            border-color: var(--primary);
         }
 
         tbody tr:last-child td {
@@ -418,12 +453,16 @@
 
         /* ========== DIAGRAMS ========== */
         .diagram {
-            background: linear-gradient(135deg, var(--light) 0%, #F0F4F8 100%);
+            background: var(--bg-secondary);
             border-radius: 16px;
             padding: 40px;
             margin: 30px 0;
             text-align: center;
-            border: 1px solid var(--light-gray);
+            border: 1px solid var(--border-light);
+        }
+
+        .diagram h3 {
+            color: var(--text-primary);
         }
 
         .flow-diagram {
@@ -507,6 +546,7 @@
             margin-bottom: 12px;
             position: relative;
             z-index: 2;
+            color: var(--white);
         }
 
         .grid-item .value {
@@ -526,12 +566,12 @@
 
         /* ========== HIGHLIGHT BOX ========== */
         .highlight-box {
-            background: linear-gradient(135deg, #FFF5E6 0%, #FFE8D1 100%);
+            background: linear-gradient(135deg, rgba(247, 184, 1, 0.15) 0%, rgba(255, 165, 0, 0.1) 100%);
             border-left: 5px solid var(--accent);
             padding: 28px;
             border-radius: 12px;
             margin: 25px 0;
-            border: 1px solid #FFE0B2;
+            border: 1px solid rgba(247, 184, 1, 0.2);
             position: relative;
         }
 
@@ -541,12 +581,16 @@
             top: 15px;
             right: 20px;
             font-size: 2em;
-            opacity: 0.3;
+            opacity: 0.2;
         }
 
         .highlight-box strong {
-            color: var(--primary);
+            color: var(--accent);
             font-size: 1.05em;
+        }
+
+        .highlight-box {
+            color: var(--text-secondary);
         }
 
         /* ========== CHECKLIST ========== */
@@ -557,18 +601,18 @@
 
         .checklist li {
             padding: 14px 20px;
-            background: white;
+            background: var(--bg-tertiary);
             margin: 10px 0;
             border-radius: 10px;
             border-left: 4px solid var(--secondary);
             padding-left: 24px;
             position: relative;
             transition: all 0.2s;
-            border: 1px solid var(--light-gray);
+            border: 1px solid var(--border-light);
         }
 
         .checklist li:hover {
-            background: var(--light);
+            background: var(--bg-secondary);
             transform: translateX(4px);
             border-color: var(--secondary);
         }
@@ -583,6 +627,10 @@
             left: 10px;
         }
 
+        .checklist li strong {
+            color: var(--text-primary);
+        }
+
         /* ========== PROGRESS BAR ========== */
         .progress-container {
             margin: 25px 0;
@@ -594,6 +642,7 @@
             margin-bottom: 10px;
             font-weight: 600;
             font-size: 0.95em;
+            color: var(--text-primary);
         }
 
         .progress-label span:last-child {
@@ -603,10 +652,10 @@
         .progress-bar {
             width: 100%;
             height: 32px;
-            background: var(--light-gray);
+            background: var(--bg-tertiary);
             border-radius: 16px;
             overflow: hidden;
-            border: 1px solid #E0E0E0;
+            border: 1px solid var(--border-light);
         }
 
         .progress-fill {
@@ -616,11 +665,11 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: var(--white);
             font-weight: 600;
             font-size: 0.85em;
             font-family: 'Poppins', sans-serif;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
         }
 
         /* ========== SKILL BADGES ========== */
@@ -644,11 +693,12 @@
 
         /* ========== FOOTER ========== */
         .footer {
-            background: linear-gradient(135deg, var(--dark), #2D3A4A);
-            color: var(--white);
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+            color: var(--text-primary);
             padding: 60px 20px 40px;
             text-align: center;
             margin-top: 80px;
+            border-top: 1px solid var(--border-light);
         }
 
         .footer h3 {
@@ -663,6 +713,7 @@
             opacity: 0.9;
             line-height: 1.8;
             font-size: 1.05em;
+            color: var(--text-secondary);
         }
 
         .footer-divider {
@@ -675,10 +726,10 @@
 
         .footer-credit {
             font-size: 0.85em;
-            color: rgba(255,255,255,0.6);
+            color: var(--text-muted);
             margin-top: 30px;
             padding-top: 25px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid var(--border-light);
         }
 
         /* ========== EMOJI ICONS ========== */
@@ -706,6 +757,33 @@
         .btn:hover {
             transform: translateY(-3px);
             box-shadow: var(--shadow-lg);
+        }
+
+        /* ========== 다크모드 토글 버튼 ========== */
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-light);
+            color: var(--text-primary);
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+            background: var(--bg-tertiary);
         }
 
         /* ========== RESPONSIVE ========== */
@@ -762,6 +840,14 @@
             .main-content {
                 padding: 40px 15px;
             }
+
+            .theme-toggle {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.3em;
+            }
         }
 
         /* ========== ANIMATIONS ========== */
@@ -786,7 +872,7 @@
         }
 
         ::-webkit-scrollbar-track {
-            background: var(--light);
+            background: var(--bg-tertiary);
         }
 
         ::-webkit-scrollbar-thumb {
@@ -816,7 +902,7 @@
         }
 
         .text-muted {
-            color: var(--medium-gray);
+            color: var(--text-muted);
         }
 
     </style>
@@ -963,10 +1049,10 @@
                 <!-- 신호 체계 -->
                 <div class="card">
                     <h2><span class="emoji">🚦</span>신호 체계</h2>
-                    <p style="color: var(--medium-gray); margin-bottom: 20px;">매 시험마다 15-20문제 출제 | 가장 중요한 단원</p>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">매 시험마다 15-20문제 출제 | 가장 중요한 단원</p>
 
                     <div class="diagram">
-                        <h3 style="margin-bottom: 20px; color: var(--dark);">신호 우선순위</h3>
+                        <h3 style="margin-bottom: 20px; color: var(--text-primary);">신호 우선순위</h3>
                         <div class="flow-diagram">
                             <div class="flow-box">경찰 수신호</div>
                             <div class="flow-arrow">➜</div>
@@ -1328,7 +1414,7 @@
                     <div class="diagram">
                         <h3 style="margin-bottom: 20px;">자주 헷갈리는 개념들</h3>
 
-                        <div style="text-align: left; background: white; padding: 20px; border-radius: 10px;">
+                        <div style="text-align: left; background: var(--bg-secondary); padding: 20px; border-radius: 10px; border: 1px solid var(--border-light);">
                             <p><strong>❌ 틀린 답변들</strong></p>
                             <p style="color: var(--danger); margin: 10px 0;">- 적신호 = 우회전 가능 (X)</p>
                             <p style="color: var(--danger); margin: 10px 0;">- 황신호 = 반드시 정지 (X)</p>
@@ -1552,6 +1638,11 @@
         </div>
     </div>
 
+    <!-- 테마 토글 버튼 (다크모드 고정) -->
+    <div class="theme-toggle" title="현재 다크모드">
+        🌙
+    </div>
+
     <script>
         function showTab(index) {
             const contents = document.querySelectorAll('.tab-content');
@@ -1592,6 +1683,12 @@
 
         document.querySelectorAll('.card').forEach(card => {
             observer.observe(card);
+        });
+
+        // 테마 토글 버튼 (선택사항)
+        document.querySelector('.theme-toggle').addEventListener('click', function() {
+            // 추후 라이트모드 추가 시 사용
+            alert('현재 다크모드 고정 버전입니다.\n라이트모드가 필요하면 말씀해주세요!');
         });
     </script>
 </body>
